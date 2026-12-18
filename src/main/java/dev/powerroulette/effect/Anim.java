@@ -57,6 +57,10 @@ public final class Anim {
         w.spawnEntity(bolt);
     }
 
+    private static double p(Ctx c) {
+        return c.p().getHeight();
+    }
+
     // ------------------------------------------------------------------ countdown (last seconds before a swap)
 
     /** Called every tick for the 3 seconds before the reel spins. {@code f} goes 0 -> 1. */
@@ -64,10 +68,10 @@ public final class Anim {
         ServerWorld w = c.w();
         Vec3d mid = c.mid();
         int col = current == null ? 0xFFFFFF : current.color;
-        double r = 3.2 - f * 2.4;
-        // two rings closing in on you, spinning opposite ways
-        Fx.ring(w, Fx.dust(col, 1.1f), mid.add(0, 0.6, 0), r, 18, age * 0.25);
-        Fx.ring(w, Fx.dust(0xFFFFFF, 0.9f), mid.add(0, -0.6, 0), r, 18, -age * 0.25);
+        double r = 3.4 - f * 2.0;
+        // two rings closing in on you, spinning opposite ways (at your feet and over your head, out of the camera's way)
+        Fx.ring(w, Fx.dust(col, 1.1f), c.pos().add(0, 0.15, 0), r, 20, age * 0.25);
+        Fx.ring(w, Fx.dust(0xFFFFFF, 0.9f), c.pos().add(0, p(c) + 0.7, 0), r, 20, -age * 0.25);
         if (age % 2 == 0) Fx.spiral(w, ParticleTypes.END_ROD, c.pos(), r * 0.8, 2.4, 1.0, 10, age * 0.3);
         if (age % 10 == 0) {
             Fx.sound(w, c.pos(), SoundEvents.BLOCK_NOTE_BLOCK_HAT, 0.9f, 0.7f + f * 1.2f);

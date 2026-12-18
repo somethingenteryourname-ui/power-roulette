@@ -39,7 +39,8 @@ public final class RouletteHud {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.options.hudHidden) return;
         TextRenderer tr = mc.textRenderer;
-        if (ClientRoulette.active) panel(ctx, tr);
+        // the panel steps aside while the reel and the big reveal are on screen
+        if (ClientRoulette.active && !ClientRoulette.spinning() && ClientRoulette.revealed == null) panel(ctx, tr);
         if (ClientRoulette.active) countdown(ctx, tr);
         if (ClientRoulette.spinning()) reel(ctx, tr, mc);
         if (ClientRoulette.revealed != null) reveal(ctx, tr);
